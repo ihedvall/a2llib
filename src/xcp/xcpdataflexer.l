@@ -96,6 +96,7 @@ keyword         [A-Z_0-9]+
 "DAQ_PACKED_MODE" { return token::DAQ_PACKED_MODE;}
 "DAQ_PACKED_MODE_SUPPORTED" { return token::DAQ_PACKED_MODE_SUPPORTED;}
 "DAQ_STIM" { return token::DAQ_STIM;}
+"DAQ_TIMESTAMPS_RELATE_TO" { return token::DAQ_TIMESTAMPS_RELATE_TO;}
 "DEFAULT_EVENT_LIST" { return token::DEFAULT_EVENT_LIST;}
 "DEFAULT_PAGE_NUMBER" { return token::DEFAULT_PAGE_NUMBER;}
 "DTO_CTR_DAQ_MODE" { return token::DTO_CTR_DAQ_MODE;}

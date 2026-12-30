@@ -202,6 +202,7 @@ protocol_layer: BLOCK_BEGIN PROTOCOL_LAYER
 	  protocol.SetMaxCto($11);
 	  protocol.SetMaxDto($12);
 	  protocol.SetByteOrder($13);
+	  protocol.SetAddressGranularity($14);
 	  $$ = protocol;
 	  protocol.Reset();
 	};

@@ -498,6 +498,7 @@ namespace a2l { namespace xcp {
 
       // IDENT
       // STRING
+      // packet_assignment_type
       // consistency
       // daq_list_type
       // transport_layer_instance
@@ -608,7 +609,7 @@ namespace a2l { namespace xcp {
     CORE_LOAD_MAX = 286,           // CORE_LOAD_MAX
     CORE_LOAD_MAX_TOTAL = 287,     // CORE_LOAD_MAX_TOTAL
     CORE_LOAD_EP = 288,            // CORE_LOAD_EP
-    COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER = 289, // COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER
+    COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER = 289, // COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER
     CPU_LOAD_MAX = 290,            // CPU_LOAD_MAX
     CPU_LOAD_MAX_TOTAL = 291,      // CPU_LOAD_MAX_TOTAL
     CPU_LOAD_CONSUMPTION_DAQ = 292, // CPU_LOAD_CONSUMPTION_DAQ
@@ -627,133 +628,134 @@ namespace a2l { namespace xcp {
     DAQ_PACKED_MODE = 305,         // DAQ_PACKED_MODE
     DAQ_PACKED_MODE_SUPPORTED = 306, // DAQ_PACKED_MODE_SUPPORTED
     DAQ_STIM = 307,                // DAQ_STIM
-    DEFAULT_EVENT_LIST = 308,      // DEFAULT_EVENT_LIST
-    DEFAULT_PAGE_NUMBER = 309,     // DEFAULT_PAGE_NUMBER
-    DTO_CTR_DAQ_MODE = 310,        // DTO_CTR_DAQ_MODE
-    DTO_CTR_DAQ_MODE_FIXED = 311,  // DTO_CTR_DAQ_MODE_FIXED
-    DTO_CTR_FIELD_SUPPORTED = 312, // DTO_CTR_FIELD_SUPPORTED
-    DTO_CTR_STIM_MODE = 313,       // DTO_CTR_STIM_MODE
-    DTO_CTR_STIM_MODE_FIXED = 314, // DTO_CTR_STIM_MODE_FIXED
-    ECU_STATES = 315,              // ECU_STATES
-    ECU_SWITCHED_TO_DEFAULT_PAGE = 316, // ECU_SWITCHED_TO_DEFAULT_PAGE
-    EV_SERV = 317,                 // EV_SERV
-    EVENT = 318,                   // EVENT
-    EVENT_CAN_ID_LIST = 319,       // EVENT_CAN_ID_LIST
-    EVENT_COUNTER_PRESENT = 320,   // EVENT_COUNTER_PRESENT
-    EVENT_FIXED = 321,             // EVENT_FIXED
-    EXTERNAL_FUNCTION = 322,       // EXTERNAL_FUNCTION
-    FIRST_PID = 323,               // FIRST_PID
-    FIXED = 324,                   // FIXED
-    FIXED_EVENT_LIST = 325,        // FIXED_EVENT_LIST
-    FIXED_IN = 326,                // FIXED_IN
-    FIXED_OUT = 327,               // FIXED_OUT
-    FLX_SLOT_ID = 328,             // FLX_SLOT_ID
-    FRAMING = 329,                 // FRAMING
-    FREEZE_SUPPORTED = 330,        // FREEZE_SUPPORTED
-    HOST_NAME = 331,               // HOST_NAME
-    IF_DATA = 332,                 // IF_DATA
-    IN_EP_ONLY_DAQ = 333,          // IN_EP_ONLY_DAQ
-    IN_EP_ONLY_EVSERV = 334,       // IN_EP_ONLY_EVSERV
-    IN_EP_RESERR_DAQ_EVSERV = 335, // IN_EP_RESERR_DAQ_EVSERV
-    INIT_SEGMENT = 336,            // INIT_SEGMENT
-    INITIAL_VALUE = 337,           // INITIAL_VALUE
-    INITIAL_CMD_BUFFER = 338,      // INITIAL_CMD_BUFFER
-    INITIAL_RES_ERR_BUFFER = 339,  // INITIAL_RES_ERR_BUFFER
-    INTERFACE_STRING_DESCRIPTOR = 340, // INTERFACE_STRING_DESCRIPTOR
-    INTERLEAVED = 341,             // INTERLEAVED
-    IPV6 = 342,                    // IPV6
-    LPU_ID = 343,                  // LPU_ID
-    MASTER = 344,                  // MASTER
-    MAX_BLOCK_SIZE = 345,          // MAX_BLOCK_SIZE
-    MAX_DAQ_TOTAL = 346,           // MAX_DAQ_TOTAL
-    MAX_DLC_REQUIRED = 347,        // MAX_DLC_REQUIRED
-    MAX_BUS_LOAD = 348,            // MAX_BUS_LOAD
-    MAX_DLC = 349,                 // MAX_DLC
-    MAX_DTO_STIM = 350,            // MAX_DTO_STIM
-    MAX_BIT_RATE = 351,            // MAX_BIT_RATE
-    MAX_FLX_LEN_BUF = 352,         // MAX_FLX_LEN_BUF
-    MAX_ODT = 353,                 // MAX_ODT
-    MAX_ODT_DAQ_TOTAL = 354,       // MAX_ODT_DAQ_TOTAL
-    MAX_ODT_ENTRIES = 355,         // MAX_ODT_ENTRIES
-    MAX_ODT_ENTRIES_DAQ_TOTAL = 356, // MAX_ODT_ENTRIES_DAQ_TOTAL
-    MAX_ODT_ENTRIES_STIM_TOTAL = 357, // MAX_ODT_ENTRIES_STIM_TOTAL
-    MAX_ODT_ENTRIES_TOTAL = 358,   // MAX_ODT_ENTRIES_TOTAL
-    MAX_ODT_STIM_TOTAL = 359,      // MAX_ODT_STIM_TOTAL
-    MAX_ODT_TOTAL = 360,           // MAX_ODT_TOTAL
-    MEASUREMENT_SPLIT_ALLOWED = 361, // MEASUREMENT_SPLIT_ALLOWED
-    MEMORY_ACCESS = 362,           // MEMORY_ACCESS
-    MIN_CYCLE_TIME = 363,          // MIN_CYCLE_TIME
-    MIN_ST_STIM = 364,             // MIN_ST_STIM
-    MODEL_NAME = 365,              // MODEL_NAME
-    MTA_BLOCK_SIZE_ALIGN = 366,    // MTA_BLOCK_SIZE_ALIGN
-    MULTICAST = 367,               // MULTICAST
-    NONE = 368,                    // NONE
-    ODT = 369,                     // ODT
-    ODT_ENTRY = 370,               // ODT_ENTRY
-    ODT_ENTRY_SIZE_FACTOR_TABLE = 371, // ODT_ENTRY_SIZE_FACTOR_TABLE
-    OPTIMISATION_TYPE_ODT_STRICT = 372, // OPTIMISATION_TYPE_ODT_STRICT
-    OFFSET = 373,                  // OFFSET
-    OPTIONAL_CMD = 374,            // OPTIONAL_CMD
-    OPTIONAL_LEVEL1_CMD = 375,     // OPTIONAL_LEVEL1_CMD
-    OPTIONAL_TL_SUBCMD = 376,      // OPTIONAL_TL_SUBCMD
-    OUT_EP_ONLY_STIM = 377,        // OUT_EP_ONLY_STIM
-    OUT_EP_CMD_STIM = 378,         // OUT_EP_CMD_STIM
-    PACKET_ALIGNMENT = 379,        // PACKET_ALIGNMENT
-    PAG = 380,                     // PAG
-    PAGE = 381,                    // PAGE
-    PGM = 382,                     // PGM
-    PID_OFF_SUPPORTED = 383,       // PID_OFF_SUPPORTED
-    POOL_BUFFER = 384,             // POOL_BUFFER
-    PREDEFINED = 385,              // PREDEFINED
-    PRESCALER_SUPPORTED = 386,     // PRESCALER_SUPPORTED
-    PROTOCOL_LAYER = 387,          // PROTOCOL_LAYER
-    RECOMMENDED_HOST_BUFSIZE = 388, // RECOMMENDED_HOST_BUFSIZE
-    RELATED_EVENT_CHANNEL_NUMBER = 389, // RELATED_EVENT_CHANNEL_NUMBER
-    RELATED_EVENT_CHANNEL_NUMBER_FIXED = 390, // RELATED_EVENT_CHANNEL_NUMBER_FIXED
-    RES_ERR = 391,                 // RES_ERR
-    RESUME_SUPPORTED = 392,        // RESUME_SUPPORTED
-    SAMPLE_POINT = 393,            // SAMPLE_POINT
-    SAMPLE_RATE = 394,             // SAMPLE_RATE
-    SECTOR = 395,                  // SECTOR
-    SEGMENT = 396,                 // SEGMENT
-    SECONDARY_SAMPLE_POINT = 397,  // SECONDARY_SAMPLE_POINT
-    SEED_AND_KEY_EXTERNAL_FUNCTION = 398, // SEED_AND_KEY_EXTERNAL_FUNCTION
-    SJW = 399,                     // SJW
-    SLAVE = 400,                   // SLAVE
-    STATE = 401,                   // STATE
-    STIM = 402,                    // STIM
-    STIM_DTO_CTR_COPY_PRESENT = 403, // STIM_DTO_CTR_COPY_PRESENT
-    STORE_DAQ_SUPPORTED = 404,     // STORE_DAQ_SUPPORTED
-    SYNC_EDGE = 405,               // SYNC_EDGE
-    SYNCH_FULL_DUPLEX_MODE_BYTE = 406, // SYNCH_FULL_DUPLEX_MODE_BYTE
-    SYNCH_FULL_DUPLEX_MODE_WORD = 407, // SYNCH_FULL_DUPLEX_MODE_WORD
-    SYNCH_FULL_DUPLEX_MODE_DWORD = 408, // SYNCH_FULL_DUPLEX_MODE_DWORD
-    SYNCH_FULL_MASTER_MODE_BYTE = 409, // SYNCH_FULL_MASTER_MODE_BYTE
-    SYNCH_FULL_MASTER_MODE_WORD = 410, // SYNCH_FULL_MASTER_MODE_WORD
-    SYNCH_FULL_MASTER_MODE_DWORD = 411, // SYNCH_FULL_MASTER_MODE_DWORD
-    TIME_CHARACTERIZATION = 412,   // TIME_CHARACTERIZATION
-    TIME_CORRELATION = 413,        // TIME_CORRELATION
-    TIMESTAMP_FIXED = 414,         // TIMESTAMP_FIXED
-    TIMESTAMP_SUPPORTED = 415,     // TIMESTAMP_SUPPORTED
-    TRANSPORT_LAYER_INSTANCE = 416, // TRANSPORT_LAYER_INSTANCE
-    TRANSCEIVER_DELAY_COMPENSATION = 417, // TRANSCEIVER_DELAY_COMPENSATION
-    VARIABLE = 418,                // VARIABLE
-    XCP = 419,                     // XCP
-    XCPplus = 420,                 // XCPplus
-    XCP_ON_CAN = 421,              // XCP_ON_CAN
-    XCP_ON_SxI = 422,              // XCP_ON_SxI
-    XCP_ON_TCP_IP = 423,           // XCP_ON_TCP_IP
-    XCP_ON_UDP_IP = 424,           // XCP_ON_UDP_IP
-    XCP_ON_USB = 425,              // XCP_ON_USB
-    XCP_ON_FLX = 426,              // XCP_ON_FLX
-    XCP_ON_SIMULINK = 427,         // XCP_ON_SIMULINK
-    XCP_PACKET = 428,              // XCP_PACKET
-    UINT = 429,                    // UINT
-    HEX = 430,                     // HEX
-    INT = 431,                     // INT
-    FLOAT = 432,                   // FLOAT
-    IDENT = 433,                   // IDENT
-    STRING = 434                   // STRING
+    DAQ_TIMESTAMPS_RELATE_TO = 308, // DAQ_TIMESTAMPS_RELATE_TO
+    DEFAULT_EVENT_LIST = 309,      // DEFAULT_EVENT_LIST
+    DEFAULT_PAGE_NUMBER = 310,     // DEFAULT_PAGE_NUMBER
+    DTO_CTR_DAQ_MODE = 311,        // DTO_CTR_DAQ_MODE
+    DTO_CTR_DAQ_MODE_FIXED = 312,  // DTO_CTR_DAQ_MODE_FIXED
+    DTO_CTR_FIELD_SUPPORTED = 313, // DTO_CTR_FIELD_SUPPORTED
+    DTO_CTR_STIM_MODE = 314,       // DTO_CTR_STIM_MODE
+    DTO_CTR_STIM_MODE_FIXED = 315, // DTO_CTR_STIM_MODE_FIXED
+    ECU_STATES = 316,              // ECU_STATES
+    ECU_SWITCHED_TO_DEFAULT_PAGE = 317, // ECU_SWITCHED_TO_DEFAULT_PAGE
+    EV_SERV = 318,                 // EV_SERV
+    EVENT = 319,                   // EVENT
+    EVENT_CAN_ID_LIST = 320,       // EVENT_CAN_ID_LIST
+    EVENT_COUNTER_PRESENT = 321,   // EVENT_COUNTER_PRESENT
+    EVENT_FIXED = 322,             // EVENT_FIXED
+    EXTERNAL_FUNCTION = 323,       // EXTERNAL_FUNCTION
+    FIRST_PID = 324,               // FIRST_PID
+    FIXED = 325,                   // FIXED
+    FIXED_EVENT_LIST = 326,        // FIXED_EVENT_LIST
+    FIXED_IN = 327,                // FIXED_IN
+    FIXED_OUT = 328,               // FIXED_OUT
+    FLX_SLOT_ID = 329,             // FLX_SLOT_ID
+    FRAMING = 330,                 // FRAMING
+    FREEZE_SUPPORTED = 331,        // FREEZE_SUPPORTED
+    HOST_NAME = 332,               // HOST_NAME
+    IF_DATA = 333,                 // IF_DATA
+    IN_EP_ONLY_DAQ = 334,          // IN_EP_ONLY_DAQ
+    IN_EP_ONLY_EVSERV = 335,       // IN_EP_ONLY_EVSERV
+    IN_EP_RESERR_DAQ_EVSERV = 336, // IN_EP_RESERR_DAQ_EVSERV
+    INIT_SEGMENT = 337,            // INIT_SEGMENT
+    INITIAL_VALUE = 338,           // INITIAL_VALUE
+    INITIAL_CMD_BUFFER = 339,      // INITIAL_CMD_BUFFER
+    INITIAL_RES_ERR_BUFFER = 340,  // INITIAL_RES_ERR_BUFFER
+    INTERFACE_STRING_DESCRIPTOR = 341, // INTERFACE_STRING_DESCRIPTOR
+    INTERLEAVED = 342,             // INTERLEAVED
+    IPV6 = 343,                    // IPV6
+    LPDU_ID = 344,                 // LPDU_ID
+    MASTER = 345,                  // MASTER
+    MAX_BLOCK_SIZE = 346,          // MAX_BLOCK_SIZE
+    MAX_DAQ_TOTAL = 347,           // MAX_DAQ_TOTAL
+    MAX_DLC_REQUIRED = 348,        // MAX_DLC_REQUIRED
+    MAX_BUS_LOAD = 349,            // MAX_BUS_LOAD
+    MAX_DLC = 350,                 // MAX_DLC
+    MAX_DTO_STIM = 351,            // MAX_DTO_STIM
+    MAX_BIT_RATE = 352,            // MAX_BIT_RATE
+    MAX_FLX_LEN_BUF = 353,         // MAX_FLX_LEN_BUF
+    MAX_ODT = 354,                 // MAX_ODT
+    MAX_ODT_DAQ_TOTAL = 355,       // MAX_ODT_DAQ_TOTAL
+    MAX_ODT_ENTRIES = 356,         // MAX_ODT_ENTRIES
+    MAX_ODT_ENTRIES_DAQ_TOTAL = 357, // MAX_ODT_ENTRIES_DAQ_TOTAL
+    MAX_ODT_ENTRIES_STIM_TOTAL = 358, // MAX_ODT_ENTRIES_STIM_TOTAL
+    MAX_ODT_ENTRIES_TOTAL = 359,   // MAX_ODT_ENTRIES_TOTAL
+    MAX_ODT_STIM_TOTAL = 360,      // MAX_ODT_STIM_TOTAL
+    MAX_ODT_TOTAL = 361,           // MAX_ODT_TOTAL
+    MEASUREMENT_SPLIT_ALLOWED = 362, // MEASUREMENT_SPLIT_ALLOWED
+    MEMORY_ACCESS = 363,           // MEMORY_ACCESS
+    MIN_CYCLE_TIME = 364,          // MIN_CYCLE_TIME
+    MIN_ST_STIM = 365,             // MIN_ST_STIM
+    MODEL_NAME = 366,              // MODEL_NAME
+    MTA_BLOCK_SIZE_ALIGN = 367,    // MTA_BLOCK_SIZE_ALIGN
+    MULTICAST = 368,               // MULTICAST
+    NONE = 369,                    // NONE
+    ODT = 370,                     // ODT
+    ODT_ENTRY = 371,               // ODT_ENTRY
+    ODT_ENTRY_SIZE_FACTOR_TABLE = 372, // ODT_ENTRY_SIZE_FACTOR_TABLE
+    OPTIMISATION_TYPE_ODT_STRICT = 373, // OPTIMISATION_TYPE_ODT_STRICT
+    OFFSET = 374,                  // OFFSET
+    OPTIONAL_CMD = 375,            // OPTIONAL_CMD
+    OPTIONAL_LEVEL1_CMD = 376,     // OPTIONAL_LEVEL1_CMD
+    OPTIONAL_TL_SUBCMD = 377,      // OPTIONAL_TL_SUBCMD
+    OUT_EP_ONLY_STIM = 378,        // OUT_EP_ONLY_STIM
+    OUT_EP_CMD_STIM = 379,         // OUT_EP_CMD_STIM
+    PACKET_ALIGNMENT = 380,        // PACKET_ALIGNMENT
+    PAG = 381,                     // PAG
+    PAGE = 382,                    // PAGE
+    PGM = 383,                     // PGM
+    PID_OFF_SUPPORTED = 384,       // PID_OFF_SUPPORTED
+    POOL_BUFFER = 385,             // POOL_BUFFER
+    PREDEFINED = 386,              // PREDEFINED
+    PRESCALER_SUPPORTED = 387,     // PRESCALER_SUPPORTED
+    PROTOCOL_LAYER = 388,          // PROTOCOL_LAYER
+    RECOMMENDED_HOST_BUFSIZE = 389, // RECOMMENDED_HOST_BUFSIZE
+    RELATED_EVENT_CHANNEL_NUMBER = 390, // RELATED_EVENT_CHANNEL_NUMBER
+    RELATED_EVENT_CHANNEL_NUMBER_FIXED = 391, // RELATED_EVENT_CHANNEL_NUMBER_FIXED
+    RES_ERR = 392,                 // RES_ERR
+    RESUME_SUPPORTED = 393,        // RESUME_SUPPORTED
+    SAMPLE_POINT = 394,            // SAMPLE_POINT
+    SAMPLE_RATE = 395,             // SAMPLE_RATE
+    SECTOR = 396,                  // SECTOR
+    SEGMENT = 397,                 // SEGMENT
+    SECONDARY_SAMPLE_POINT = 398,  // SECONDARY_SAMPLE_POINT
+    SEED_AND_KEY_EXTERNAL_FUNCTION = 399, // SEED_AND_KEY_EXTERNAL_FUNCTION
+    SJW = 400,                     // SJW
+    SLAVE = 401,                   // SLAVE
+    STATE = 402,                   // STATE
+    STIM = 403,                    // STIM
+    STIM_DTO_CTR_COPY_PRESENT = 404, // STIM_DTO_CTR_COPY_PRESENT
+    STORE_DAQ_SUPPORTED = 405,     // STORE_DAQ_SUPPORTED
+    SYNC_EDGE = 406,               // SYNC_EDGE
+    SYNCH_FULL_DUPLEX_MODE_BYTE = 407, // SYNCH_FULL_DUPLEX_MODE_BYTE
+    SYNCH_FULL_DUPLEX_MODE_WORD = 408, // SYNCH_FULL_DUPLEX_MODE_WORD
+    SYNCH_FULL_DUPLEX_MODE_DWORD = 409, // SYNCH_FULL_DUPLEX_MODE_DWORD
+    SYNCH_MASTER_SLAVE_MODE_BYTE = 410, // SYNCH_MASTER_SLAVE_MODE_BYTE
+    SYNCH_MASTER_SLAVE_MODE_WORD = 411, // SYNCH_MASTER_SLAVE_MODE_WORD
+    SYNCH_MASTER_SLAVE_MODE_DWORD = 412, // SYNCH_MASTER_SLAVE_MODE_DWORD
+    TIMESTAMP_CHARACTERIZATION = 413, // TIMESTAMP_CHARACTERIZATION
+    TIME_CORRELATION = 414,        // TIME_CORRELATION
+    TIMESTAMP_FIXED = 415,         // TIMESTAMP_FIXED
+    TIMESTAMP_SUPPORTED = 416,     // TIMESTAMP_SUPPORTED
+    TRANSPORT_LAYER_INSTANCE = 417, // TRANSPORT_LAYER_INSTANCE
+    TRANSCEIVER_DELAY_COMPENSATION = 418, // TRANSCEIVER_DELAY_COMPENSATION
+    VARIABLE = 419,                // VARIABLE
+    XCP = 420,                     // XCP
+    XCPplus = 421,                 // XCPplus
+    XCP_ON_CAN = 422,              // XCP_ON_CAN
+    XCP_ON_SxI = 423,              // XCP_ON_SxI
+    XCP_ON_TCP_IP = 424,           // XCP_ON_TCP_IP
+    XCP_ON_UDP_IP = 425,           // XCP_ON_UDP_IP
+    XCP_ON_USB = 426,              // XCP_ON_USB
+    XCP_ON_FLX = 427,              // XCP_ON_FLX
+    XCP_ON_SIMULINK = 428,         // XCP_ON_SIMULINK
+    XCP_PACKET = 429,              // XCP_PACKET
+    UINT = 430,                    // UINT
+    HEX = 431,                     // HEX
+    INT = 432,                     // INT
+    FLOAT = 433,                   // FLOAT
+    IDENT = 434,                   // IDENT
+    STRING = 435                   // STRING
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -770,7 +772,7 @@ namespace a2l { namespace xcp {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 180, ///< Number of tokens.
+        YYNTOKENS = 181, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // "end of file"
         S_YYerror = 1,                           // error
@@ -806,7 +808,7 @@ namespace a2l { namespace xcp {
         S_CORE_LOAD_MAX = 31,                    // CORE_LOAD_MAX
         S_CORE_LOAD_MAX_TOTAL = 32,              // CORE_LOAD_MAX_TOTAL
         S_CORE_LOAD_EP = 33,                     // CORE_LOAD_EP
-        S_COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER = 34, // COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER
+        S_COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER = 34, // COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER
         S_CPU_LOAD_MAX = 35,                     // CPU_LOAD_MAX
         S_CPU_LOAD_MAX_TOTAL = 36,               // CPU_LOAD_MAX_TOTAL
         S_CPU_LOAD_CONSUMPTION_DAQ = 37,         // CPU_LOAD_CONSUMPTION_DAQ
@@ -825,278 +827,281 @@ namespace a2l { namespace xcp {
         S_DAQ_PACKED_MODE = 50,                  // DAQ_PACKED_MODE
         S_DAQ_PACKED_MODE_SUPPORTED = 51,        // DAQ_PACKED_MODE_SUPPORTED
         S_DAQ_STIM = 52,                         // DAQ_STIM
-        S_DEFAULT_EVENT_LIST = 53,               // DEFAULT_EVENT_LIST
-        S_DEFAULT_PAGE_NUMBER = 54,              // DEFAULT_PAGE_NUMBER
-        S_DTO_CTR_DAQ_MODE = 55,                 // DTO_CTR_DAQ_MODE
-        S_DTO_CTR_DAQ_MODE_FIXED = 56,           // DTO_CTR_DAQ_MODE_FIXED
-        S_DTO_CTR_FIELD_SUPPORTED = 57,          // DTO_CTR_FIELD_SUPPORTED
-        S_DTO_CTR_STIM_MODE = 58,                // DTO_CTR_STIM_MODE
-        S_DTO_CTR_STIM_MODE_FIXED = 59,          // DTO_CTR_STIM_MODE_FIXED
-        S_ECU_STATES = 60,                       // ECU_STATES
-        S_ECU_SWITCHED_TO_DEFAULT_PAGE = 61,     // ECU_SWITCHED_TO_DEFAULT_PAGE
-        S_EV_SERV = 62,                          // EV_SERV
-        S_EVENT = 63,                            // EVENT
-        S_EVENT_CAN_ID_LIST = 64,                // EVENT_CAN_ID_LIST
-        S_EVENT_COUNTER_PRESENT = 65,            // EVENT_COUNTER_PRESENT
-        S_EVENT_FIXED = 66,                      // EVENT_FIXED
-        S_EXTERNAL_FUNCTION = 67,                // EXTERNAL_FUNCTION
-        S_FIRST_PID = 68,                        // FIRST_PID
-        S_FIXED = 69,                            // FIXED
-        S_FIXED_EVENT_LIST = 70,                 // FIXED_EVENT_LIST
-        S_FIXED_IN = 71,                         // FIXED_IN
-        S_FIXED_OUT = 72,                        // FIXED_OUT
-        S_FLX_SLOT_ID = 73,                      // FLX_SLOT_ID
-        S_FRAMING = 74,                          // FRAMING
-        S_FREEZE_SUPPORTED = 75,                 // FREEZE_SUPPORTED
-        S_HOST_NAME = 76,                        // HOST_NAME
-        S_IF_DATA = 77,                          // IF_DATA
-        S_IN_EP_ONLY_DAQ = 78,                   // IN_EP_ONLY_DAQ
-        S_IN_EP_ONLY_EVSERV = 79,                // IN_EP_ONLY_EVSERV
-        S_IN_EP_RESERR_DAQ_EVSERV = 80,          // IN_EP_RESERR_DAQ_EVSERV
-        S_INIT_SEGMENT = 81,                     // INIT_SEGMENT
-        S_INITIAL_VALUE = 82,                    // INITIAL_VALUE
-        S_INITIAL_CMD_BUFFER = 83,               // INITIAL_CMD_BUFFER
-        S_INITIAL_RES_ERR_BUFFER = 84,           // INITIAL_RES_ERR_BUFFER
-        S_INTERFACE_STRING_DESCRIPTOR = 85,      // INTERFACE_STRING_DESCRIPTOR
-        S_INTERLEAVED = 86,                      // INTERLEAVED
-        S_IPV6 = 87,                             // IPV6
-        S_LPU_ID = 88,                           // LPU_ID
-        S_MASTER = 89,                           // MASTER
-        S_MAX_BLOCK_SIZE = 90,                   // MAX_BLOCK_SIZE
-        S_MAX_DAQ_TOTAL = 91,                    // MAX_DAQ_TOTAL
-        S_MAX_DLC_REQUIRED = 92,                 // MAX_DLC_REQUIRED
-        S_MAX_BUS_LOAD = 93,                     // MAX_BUS_LOAD
-        S_MAX_DLC = 94,                          // MAX_DLC
-        S_MAX_DTO_STIM = 95,                     // MAX_DTO_STIM
-        S_MAX_BIT_RATE = 96,                     // MAX_BIT_RATE
-        S_MAX_FLX_LEN_BUF = 97,                  // MAX_FLX_LEN_BUF
-        S_MAX_ODT = 98,                          // MAX_ODT
-        S_MAX_ODT_DAQ_TOTAL = 99,                // MAX_ODT_DAQ_TOTAL
-        S_MAX_ODT_ENTRIES = 100,                 // MAX_ODT_ENTRIES
-        S_MAX_ODT_ENTRIES_DAQ_TOTAL = 101,       // MAX_ODT_ENTRIES_DAQ_TOTAL
-        S_MAX_ODT_ENTRIES_STIM_TOTAL = 102,      // MAX_ODT_ENTRIES_STIM_TOTAL
-        S_MAX_ODT_ENTRIES_TOTAL = 103,           // MAX_ODT_ENTRIES_TOTAL
-        S_MAX_ODT_STIM_TOTAL = 104,              // MAX_ODT_STIM_TOTAL
-        S_MAX_ODT_TOTAL = 105,                   // MAX_ODT_TOTAL
-        S_MEASUREMENT_SPLIT_ALLOWED = 106,       // MEASUREMENT_SPLIT_ALLOWED
-        S_MEMORY_ACCESS = 107,                   // MEMORY_ACCESS
-        S_MIN_CYCLE_TIME = 108,                  // MIN_CYCLE_TIME
-        S_MIN_ST_STIM = 109,                     // MIN_ST_STIM
-        S_MODEL_NAME = 110,                      // MODEL_NAME
-        S_MTA_BLOCK_SIZE_ALIGN = 111,            // MTA_BLOCK_SIZE_ALIGN
-        S_MULTICAST = 112,                       // MULTICAST
-        S_NONE = 113,                            // NONE
-        S_ODT = 114,                             // ODT
-        S_ODT_ENTRY = 115,                       // ODT_ENTRY
-        S_ODT_ENTRY_SIZE_FACTOR_TABLE = 116,     // ODT_ENTRY_SIZE_FACTOR_TABLE
-        S_OPTIMISATION_TYPE_ODT_STRICT = 117,    // OPTIMISATION_TYPE_ODT_STRICT
-        S_OFFSET = 118,                          // OFFSET
-        S_OPTIONAL_CMD = 119,                    // OPTIONAL_CMD
-        S_OPTIONAL_LEVEL1_CMD = 120,             // OPTIONAL_LEVEL1_CMD
-        S_OPTIONAL_TL_SUBCMD = 121,              // OPTIONAL_TL_SUBCMD
-        S_OUT_EP_ONLY_STIM = 122,                // OUT_EP_ONLY_STIM
-        S_OUT_EP_CMD_STIM = 123,                 // OUT_EP_CMD_STIM
-        S_PACKET_ALIGNMENT = 124,                // PACKET_ALIGNMENT
-        S_PAG = 125,                             // PAG
-        S_PAGE = 126,                            // PAGE
-        S_PGM = 127,                             // PGM
-        S_PID_OFF_SUPPORTED = 128,               // PID_OFF_SUPPORTED
-        S_POOL_BUFFER = 129,                     // POOL_BUFFER
-        S_PREDEFINED = 130,                      // PREDEFINED
-        S_PRESCALER_SUPPORTED = 131,             // PRESCALER_SUPPORTED
-        S_PROTOCOL_LAYER = 132,                  // PROTOCOL_LAYER
-        S_RECOMMENDED_HOST_BUFSIZE = 133,        // RECOMMENDED_HOST_BUFSIZE
-        S_RELATED_EVENT_CHANNEL_NUMBER = 134,    // RELATED_EVENT_CHANNEL_NUMBER
-        S_RELATED_EVENT_CHANNEL_NUMBER_FIXED = 135, // RELATED_EVENT_CHANNEL_NUMBER_FIXED
-        S_RES_ERR = 136,                         // RES_ERR
-        S_RESUME_SUPPORTED = 137,                // RESUME_SUPPORTED
-        S_SAMPLE_POINT = 138,                    // SAMPLE_POINT
-        S_SAMPLE_RATE = 139,                     // SAMPLE_RATE
-        S_SECTOR = 140,                          // SECTOR
-        S_SEGMENT = 141,                         // SEGMENT
-        S_SECONDARY_SAMPLE_POINT = 142,          // SECONDARY_SAMPLE_POINT
-        S_SEED_AND_KEY_EXTERNAL_FUNCTION = 143,  // SEED_AND_KEY_EXTERNAL_FUNCTION
-        S_SJW = 144,                             // SJW
-        S_SLAVE = 145,                           // SLAVE
-        S_STATE = 146,                           // STATE
-        S_STIM = 147,                            // STIM
-        S_STIM_DTO_CTR_COPY_PRESENT = 148,       // STIM_DTO_CTR_COPY_PRESENT
-        S_STORE_DAQ_SUPPORTED = 149,             // STORE_DAQ_SUPPORTED
-        S_SYNC_EDGE = 150,                       // SYNC_EDGE
-        S_SYNCH_FULL_DUPLEX_MODE_BYTE = 151,     // SYNCH_FULL_DUPLEX_MODE_BYTE
-        S_SYNCH_FULL_DUPLEX_MODE_WORD = 152,     // SYNCH_FULL_DUPLEX_MODE_WORD
-        S_SYNCH_FULL_DUPLEX_MODE_DWORD = 153,    // SYNCH_FULL_DUPLEX_MODE_DWORD
-        S_SYNCH_FULL_MASTER_MODE_BYTE = 154,     // SYNCH_FULL_MASTER_MODE_BYTE
-        S_SYNCH_FULL_MASTER_MODE_WORD = 155,     // SYNCH_FULL_MASTER_MODE_WORD
-        S_SYNCH_FULL_MASTER_MODE_DWORD = 156,    // SYNCH_FULL_MASTER_MODE_DWORD
-        S_TIME_CHARACTERIZATION = 157,           // TIME_CHARACTERIZATION
-        S_TIME_CORRELATION = 158,                // TIME_CORRELATION
-        S_TIMESTAMP_FIXED = 159,                 // TIMESTAMP_FIXED
-        S_TIMESTAMP_SUPPORTED = 160,             // TIMESTAMP_SUPPORTED
-        S_TRANSPORT_LAYER_INSTANCE = 161,        // TRANSPORT_LAYER_INSTANCE
-        S_TRANSCEIVER_DELAY_COMPENSATION = 162,  // TRANSCEIVER_DELAY_COMPENSATION
-        S_VARIABLE = 163,                        // VARIABLE
-        S_XCP = 164,                             // XCP
-        S_XCPplus = 165,                         // XCPplus
-        S_XCP_ON_CAN = 166,                      // XCP_ON_CAN
-        S_XCP_ON_SxI = 167,                      // XCP_ON_SxI
-        S_XCP_ON_TCP_IP = 168,                   // XCP_ON_TCP_IP
-        S_XCP_ON_UDP_IP = 169,                   // XCP_ON_UDP_IP
-        S_XCP_ON_USB = 170,                      // XCP_ON_USB
-        S_XCP_ON_FLX = 171,                      // XCP_ON_FLX
-        S_XCP_ON_SIMULINK = 172,                 // XCP_ON_SIMULINK
-        S_XCP_PACKET = 173,                      // XCP_PACKET
-        S_UINT = 174,                            // UINT
-        S_HEX = 175,                             // HEX
-        S_INT = 176,                             // INT
-        S_FLOAT = 177,                           // FLOAT
-        S_IDENT = 178,                           // IDENT
-        S_STRING = 179,                          // STRING
-        S_YYACCEPT = 180,                        // $accept
-        S_xcp_data_block = 181,                  // xcp_data_block
-        S_if_data = 182,                         // if_data
-        S_definitions = 183,                     // definitions
-        S_definition = 184,                      // definition
-        S_common_parameter = 185,                // common_parameter
-        S_transport_protocol = 186,              // transport_protocol
-        S_protocol_layer = 187,                  // protocol_layer
-        S_protocol_optional_items = 188,         // protocol_optional_items
-        S_protocol_optional_item = 189,          // protocol_optional_item
-        S_ecu_states = 190,                      // ecu_states
-        S_state_list = 191,                      // state_list
-        S_state_block = 192,                     // state_block
-        S_ecu_switch_to_default = 193,           // ecu_switch_to_default
-        S_memory_access_list = 194,              // memory_access_list
-        S_memory_access = 195,                   // memory_access
-        S_daq = 196,                             // daq
-        S_daq_optionals = 197,                   // daq_optionals
-        S_daq_optional = 198,                    // daq_optional
-        S_stim_struct = 199,                     // stim_struct
-        S_bit_stim = 200,                        // bit_stim
-        S_min_st_stim = 201,                     // min_st_stim
-        S_timestamp_supported = 202,             // timestamp_supported
-        S_timestamp_fixed = 203,                 // timestamp_fixed
-        S_core_load_max = 204,                   // core_load_max
-        S_daq_memory_consumption = 205,          // daq_memory_consumption
-        S_buffer_reserve = 206,                  // buffer_reserve
-        S_daq_list = 207,                        // daq_list
-        S_daq_list_optionals = 208,              // daq_list_optionals
-        S_daq_list_optional = 209,               // daq_list_optional
-        S_odt_list = 210,                        // odt_list
-        S_odt = 211,                             // odt
-        S_odt_entry_list = 212,                  // odt_entry_list
-        S_odt_entry = 213,                       // odt_entry
-        S_d_event = 214,                         // d_event
-        S_d_event_optionals = 215,               // d_event_optionals
-        S_d_event_optional = 216,                // d_event_optional
-        S_daq_packed_mode = 217,                 // daq_packed_mode
-        S_alt_sample_count_list = 218,           // alt_sample_count_list
-        S_alt_sample_count = 219,                // alt_sample_count
-        S_cpu_load_consumption_daq = 220,        // cpu_load_consumption_daq
-        S_cpu_load_consumption_daq_options = 221, // cpu_load_consumption_daq_options
-        S_cpu_load_consumption_daq_option = 222, // cpu_load_consumption_daq_option
-        S_cpu_load_consumption_stim = 223,       // cpu_load_consumption_stim
-        S_cpu_load_consumption_stim_options = 224, // cpu_load_consumption_stim_options
-        S_cpu_load_consumption_stim_option = 225, // cpu_load_consumption_stim_option
-        S_odt_entry_size_factor_table = 226,     // odt_entry_size_factor_table
-        S_cpu_load_consumption_queue = 227,      // cpu_load_consumption_queue
-        S_cpu_load_consumption_queue_option = 228, // cpu_load_consumption_queue_option
-        S_cpu_load_consumption_queue_stim = 229, // cpu_load_consumption_queue_stim
-        S_cpu_load_consumption_queue_stim_option = 230, // cpu_load_consumption_queue_stim_option
-        S_core_load_ep = 231,                    // core_load_ep
-        S_daq_event = 232,                       // daq_event
-        S_daq_event_union = 233,                 // daq_event_union
-        S_fixed_event_list = 234,                // fixed_event_list
-        S_variable = 235,                        // variable
-        S_variable_options = 236,                // variable_options
-        S_variable_option = 237,                 // variable_option
-        S_pag = 238,                             // pag
-        S_freeze_supported = 239,                // freeze_supported
-        S_pgm = 240,                             // pgm
-        S_pgm_options = 241,                     // pgm_options
-        S_pgm_option = 242,                      // pgm_option
-        S_communication_mode_supported = 243,    // communication_mode_supported
-        S_communication_mode_union = 244,        // communication_mode_union
-        S_block_struct = 245,                    // block_struct
-        S_slave_item = 246,                      // slave_item
-        S_master_item = 247,                     // master_item
-        S_sector = 248,                          // sector
-        S_segment = 249,                         // segment
-        S_segment_options = 250,                 // segment_options
-        S_segment_option = 251,                  // segment_option
-        S_checksum = 252,                        // checksum
-        S_checksum_options = 253,                // checksum_options
-        S_checksum_option = 254,                 // checksum_option
-        S_page = 255,                            // page
-        S_address_mapping = 256,                 // address_mapping
-        S_init_segment = 257,                    // init_segment
-        S_time_correlation = 258,                // time_correlation
-        S_clock_list = 259,                      // clock_list
-        S_clock = 260,                           // clock
-        S_timestamp_characterization = 261,      // timestamp_characterization
-        S_event_list = 262,                      // event_list
-        S_event = 263,                           // event
-        S_xcp_on_can = 264,                      // xcp_on_can
-        S_can_parameter_options = 265,           // can_parameter_options
-        S_can_parameter_option = 266,            // can_parameter_option
-        S_daq_list_can_id = 267,                 // daq_list_can_id
-        S_daq_list_can_id_options = 268,         // daq_list_can_id_options
-        S_daq_list_can_id_option = 269,          // daq_list_can_id_option
-        S_event_can_id_list = 270,               // event_can_id_list
-        S_fixed_list = 271,                      // fixed_list
-        S_fixed = 272,                           // fixed
-        S_can_fd = 273,                          // can_fd
-        S_can_fd_options = 274,                  // can_fd_options
-        S_can_fd_option = 275,                   // can_fd_option
-        S_xcp_on_sxi = 276,                      // xcp_on_sxi
-        S_sxi_parameter_options = 277,           // sxi_parameter_options
-        S_sxi_parameter_option = 278,            // sxi_parameter_option
-        S_sxi_option = 279,                      // sxi_option
-        S_framing = 280,                         // framing
-        S_xcp_on_tcp_ip = 281,                   // xcp_on_tcp_ip
-        S_tcp_ip_options = 282,                  // tcp_ip_options
-        S_tcp_ip_option = 283,                   // tcp_ip_option
-        S_xcp_on_udp_ip = 284,                   // xcp_on_udp_ip
-        S_udp_ip_options = 285,                  // udp_ip_options
-        S_udp_ip_option = 286,                   // udp_ip_option
-        S_xcp_on_usb = 287,                      // xcp_on_usb
-        S_usb_options = 288,                     // usb_options
-        S_usb_option = 289,                      // usb_option
-        S_daq_list_usb_endpoint = 290,           // daq_list_usb_endpoint
-        S_fixed_in = 291,                        // fixed_in
-        S_fixed_out = 292,                       // fixed_out
-        S_ep_parameters = 293,                   // ep_parameters
-        S_recommended_host_bufsize = 294,        // recommended_host_bufsize
-        S_xcp_on_flx = 295,                      // xcp_on_flx
-        S_flx_options = 296,                     // flx_options
-        S_flx_option = 297,                      // flx_option
-        S_buffer = 298,                          // buffer
-        S_buffer_options = 299,                  // buffer_options
-        S_buffer_option = 300,                   // buffer_option
-        S_max_flx_len_buf_union = 301,           // max_flx_len_buf_union
-        S_lpu_id = 302,                          // lpu_id
-        S_lpu_id_options = 303,                  // lpu_id_options
-        S_lpu_id_option = 304,                   // lpu_id_option
-        S_flx_slot_id_union = 305,               // flx_slot_id_union
-        S_offset_union = 306,                    // offset_union
-        S_cycle_repetition = 307,                // cycle_repetition
-        S_channel = 308,                         // channel
-        S_channel_union = 309,                   // channel_union
-        S_initial_enum = 310,                    // initial_enum
-        S_lpu_id_union = 311,                    // lpu_id_union
-        S_initial_value = 312,                   // initial_value
-        S_xcp_packet = 313,                      // xcp_packet
-        S_xcp_packet_options = 314,              // xcp_packet_options
-        S_xcp_packet_option = 315,               // xcp_packet_option
-        S_xcp_on_simulink = 316,                 // xcp_on_simulink
-        S_simulink_options = 317,                // simulink_options
-        S_simulink_option = 318,                 // simulink_option
-        S_consistency = 319,                     // consistency
-        S_daq_list_type = 320,                   // daq_list_type
-        S_transport_layer_instance = 321,        // transport_layer_instance
-        S_ident_or_string = 322,                 // ident_or_string
-        S_any_float = 323,                       // any_float
-        S_any_int = 324                          // any_int
+        S_DAQ_TIMESTAMPS_RELATE_TO = 53,         // DAQ_TIMESTAMPS_RELATE_TO
+        S_DEFAULT_EVENT_LIST = 54,               // DEFAULT_EVENT_LIST
+        S_DEFAULT_PAGE_NUMBER = 55,              // DEFAULT_PAGE_NUMBER
+        S_DTO_CTR_DAQ_MODE = 56,                 // DTO_CTR_DAQ_MODE
+        S_DTO_CTR_DAQ_MODE_FIXED = 57,           // DTO_CTR_DAQ_MODE_FIXED
+        S_DTO_CTR_FIELD_SUPPORTED = 58,          // DTO_CTR_FIELD_SUPPORTED
+        S_DTO_CTR_STIM_MODE = 59,                // DTO_CTR_STIM_MODE
+        S_DTO_CTR_STIM_MODE_FIXED = 60,          // DTO_CTR_STIM_MODE_FIXED
+        S_ECU_STATES = 61,                       // ECU_STATES
+        S_ECU_SWITCHED_TO_DEFAULT_PAGE = 62,     // ECU_SWITCHED_TO_DEFAULT_PAGE
+        S_EV_SERV = 63,                          // EV_SERV
+        S_EVENT = 64,                            // EVENT
+        S_EVENT_CAN_ID_LIST = 65,                // EVENT_CAN_ID_LIST
+        S_EVENT_COUNTER_PRESENT = 66,            // EVENT_COUNTER_PRESENT
+        S_EVENT_FIXED = 67,                      // EVENT_FIXED
+        S_EXTERNAL_FUNCTION = 68,                // EXTERNAL_FUNCTION
+        S_FIRST_PID = 69,                        // FIRST_PID
+        S_FIXED = 70,                            // FIXED
+        S_FIXED_EVENT_LIST = 71,                 // FIXED_EVENT_LIST
+        S_FIXED_IN = 72,                         // FIXED_IN
+        S_FIXED_OUT = 73,                        // FIXED_OUT
+        S_FLX_SLOT_ID = 74,                      // FLX_SLOT_ID
+        S_FRAMING = 75,                          // FRAMING
+        S_FREEZE_SUPPORTED = 76,                 // FREEZE_SUPPORTED
+        S_HOST_NAME = 77,                        // HOST_NAME
+        S_IF_DATA = 78,                          // IF_DATA
+        S_IN_EP_ONLY_DAQ = 79,                   // IN_EP_ONLY_DAQ
+        S_IN_EP_ONLY_EVSERV = 80,                // IN_EP_ONLY_EVSERV
+        S_IN_EP_RESERR_DAQ_EVSERV = 81,          // IN_EP_RESERR_DAQ_EVSERV
+        S_INIT_SEGMENT = 82,                     // INIT_SEGMENT
+        S_INITIAL_VALUE = 83,                    // INITIAL_VALUE
+        S_INITIAL_CMD_BUFFER = 84,               // INITIAL_CMD_BUFFER
+        S_INITIAL_RES_ERR_BUFFER = 85,           // INITIAL_RES_ERR_BUFFER
+        S_INTERFACE_STRING_DESCRIPTOR = 86,      // INTERFACE_STRING_DESCRIPTOR
+        S_INTERLEAVED = 87,                      // INTERLEAVED
+        S_IPV6 = 88,                             // IPV6
+        S_LPDU_ID = 89,                          // LPDU_ID
+        S_MASTER = 90,                           // MASTER
+        S_MAX_BLOCK_SIZE = 91,                   // MAX_BLOCK_SIZE
+        S_MAX_DAQ_TOTAL = 92,                    // MAX_DAQ_TOTAL
+        S_MAX_DLC_REQUIRED = 93,                 // MAX_DLC_REQUIRED
+        S_MAX_BUS_LOAD = 94,                     // MAX_BUS_LOAD
+        S_MAX_DLC = 95,                          // MAX_DLC
+        S_MAX_DTO_STIM = 96,                     // MAX_DTO_STIM
+        S_MAX_BIT_RATE = 97,                     // MAX_BIT_RATE
+        S_MAX_FLX_LEN_BUF = 98,                  // MAX_FLX_LEN_BUF
+        S_MAX_ODT = 99,                          // MAX_ODT
+        S_MAX_ODT_DAQ_TOTAL = 100,               // MAX_ODT_DAQ_TOTAL
+        S_MAX_ODT_ENTRIES = 101,                 // MAX_ODT_ENTRIES
+        S_MAX_ODT_ENTRIES_DAQ_TOTAL = 102,       // MAX_ODT_ENTRIES_DAQ_TOTAL
+        S_MAX_ODT_ENTRIES_STIM_TOTAL = 103,      // MAX_ODT_ENTRIES_STIM_TOTAL
+        S_MAX_ODT_ENTRIES_TOTAL = 104,           // MAX_ODT_ENTRIES_TOTAL
+        S_MAX_ODT_STIM_TOTAL = 105,              // MAX_ODT_STIM_TOTAL
+        S_MAX_ODT_TOTAL = 106,                   // MAX_ODT_TOTAL
+        S_MEASUREMENT_SPLIT_ALLOWED = 107,       // MEASUREMENT_SPLIT_ALLOWED
+        S_MEMORY_ACCESS = 108,                   // MEMORY_ACCESS
+        S_MIN_CYCLE_TIME = 109,                  // MIN_CYCLE_TIME
+        S_MIN_ST_STIM = 110,                     // MIN_ST_STIM
+        S_MODEL_NAME = 111,                      // MODEL_NAME
+        S_MTA_BLOCK_SIZE_ALIGN = 112,            // MTA_BLOCK_SIZE_ALIGN
+        S_MULTICAST = 113,                       // MULTICAST
+        S_NONE = 114,                            // NONE
+        S_ODT = 115,                             // ODT
+        S_ODT_ENTRY = 116,                       // ODT_ENTRY
+        S_ODT_ENTRY_SIZE_FACTOR_TABLE = 117,     // ODT_ENTRY_SIZE_FACTOR_TABLE
+        S_OPTIMISATION_TYPE_ODT_STRICT = 118,    // OPTIMISATION_TYPE_ODT_STRICT
+        S_OFFSET = 119,                          // OFFSET
+        S_OPTIONAL_CMD = 120,                    // OPTIONAL_CMD
+        S_OPTIONAL_LEVEL1_CMD = 121,             // OPTIONAL_LEVEL1_CMD
+        S_OPTIONAL_TL_SUBCMD = 122,              // OPTIONAL_TL_SUBCMD
+        S_OUT_EP_ONLY_STIM = 123,                // OUT_EP_ONLY_STIM
+        S_OUT_EP_CMD_STIM = 124,                 // OUT_EP_CMD_STIM
+        S_PACKET_ALIGNMENT = 125,                // PACKET_ALIGNMENT
+        S_PAG = 126,                             // PAG
+        S_PAGE = 127,                            // PAGE
+        S_PGM = 128,                             // PGM
+        S_PID_OFF_SUPPORTED = 129,               // PID_OFF_SUPPORTED
+        S_POOL_BUFFER = 130,                     // POOL_BUFFER
+        S_PREDEFINED = 131,                      // PREDEFINED
+        S_PRESCALER_SUPPORTED = 132,             // PRESCALER_SUPPORTED
+        S_PROTOCOL_LAYER = 133,                  // PROTOCOL_LAYER
+        S_RECOMMENDED_HOST_BUFSIZE = 134,        // RECOMMENDED_HOST_BUFSIZE
+        S_RELATED_EVENT_CHANNEL_NUMBER = 135,    // RELATED_EVENT_CHANNEL_NUMBER
+        S_RELATED_EVENT_CHANNEL_NUMBER_FIXED = 136, // RELATED_EVENT_CHANNEL_NUMBER_FIXED
+        S_RES_ERR = 137,                         // RES_ERR
+        S_RESUME_SUPPORTED = 138,                // RESUME_SUPPORTED
+        S_SAMPLE_POINT = 139,                    // SAMPLE_POINT
+        S_SAMPLE_RATE = 140,                     // SAMPLE_RATE
+        S_SECTOR = 141,                          // SECTOR
+        S_SEGMENT = 142,                         // SEGMENT
+        S_SECONDARY_SAMPLE_POINT = 143,          // SECONDARY_SAMPLE_POINT
+        S_SEED_AND_KEY_EXTERNAL_FUNCTION = 144,  // SEED_AND_KEY_EXTERNAL_FUNCTION
+        S_SJW = 145,                             // SJW
+        S_SLAVE = 146,                           // SLAVE
+        S_STATE = 147,                           // STATE
+        S_STIM = 148,                            // STIM
+        S_STIM_DTO_CTR_COPY_PRESENT = 149,       // STIM_DTO_CTR_COPY_PRESENT
+        S_STORE_DAQ_SUPPORTED = 150,             // STORE_DAQ_SUPPORTED
+        S_SYNC_EDGE = 151,                       // SYNC_EDGE
+        S_SYNCH_FULL_DUPLEX_MODE_BYTE = 152,     // SYNCH_FULL_DUPLEX_MODE_BYTE
+        S_SYNCH_FULL_DUPLEX_MODE_WORD = 153,     // SYNCH_FULL_DUPLEX_MODE_WORD
+        S_SYNCH_FULL_DUPLEX_MODE_DWORD = 154,    // SYNCH_FULL_DUPLEX_MODE_DWORD
+        S_SYNCH_MASTER_SLAVE_MODE_BYTE = 155,    // SYNCH_MASTER_SLAVE_MODE_BYTE
+        S_SYNCH_MASTER_SLAVE_MODE_WORD = 156,    // SYNCH_MASTER_SLAVE_MODE_WORD
+        S_SYNCH_MASTER_SLAVE_MODE_DWORD = 157,   // SYNCH_MASTER_SLAVE_MODE_DWORD
+        S_TIMESTAMP_CHARACTERIZATION = 158,      // TIMESTAMP_CHARACTERIZATION
+        S_TIME_CORRELATION = 159,                // TIME_CORRELATION
+        S_TIMESTAMP_FIXED = 160,                 // TIMESTAMP_FIXED
+        S_TIMESTAMP_SUPPORTED = 161,             // TIMESTAMP_SUPPORTED
+        S_TRANSPORT_LAYER_INSTANCE = 162,        // TRANSPORT_LAYER_INSTANCE
+        S_TRANSCEIVER_DELAY_COMPENSATION = 163,  // TRANSCEIVER_DELAY_COMPENSATION
+        S_VARIABLE = 164,                        // VARIABLE
+        S_XCP = 165,                             // XCP
+        S_XCPplus = 166,                         // XCPplus
+        S_XCP_ON_CAN = 167,                      // XCP_ON_CAN
+        S_XCP_ON_SxI = 168,                      // XCP_ON_SxI
+        S_XCP_ON_TCP_IP = 169,                   // XCP_ON_TCP_IP
+        S_XCP_ON_UDP_IP = 170,                   // XCP_ON_UDP_IP
+        S_XCP_ON_USB = 171,                      // XCP_ON_USB
+        S_XCP_ON_FLX = 172,                      // XCP_ON_FLX
+        S_XCP_ON_SIMULINK = 173,                 // XCP_ON_SIMULINK
+        S_XCP_PACKET = 174,                      // XCP_PACKET
+        S_UINT = 175,                            // UINT
+        S_HEX = 176,                             // HEX
+        S_INT = 177,                             // INT
+        S_FLOAT = 178,                           // FLOAT
+        S_IDENT = 179,                           // IDENT
+        S_STRING = 180,                          // STRING
+        S_YYACCEPT = 181,                        // $accept
+        S_xcp_data_block = 182,                  // xcp_data_block
+        S_if_data = 183,                         // if_data
+        S_definitions = 184,                     // definitions
+        S_definition = 185,                      // definition
+        S_common_parameter = 186,                // common_parameter
+        S_transport_protocol = 187,              // transport_protocol
+        S_protocol_layer = 188,                  // protocol_layer
+        S_protocol_optional_items = 189,         // protocol_optional_items
+        S_protocol_optional_item = 190,          // protocol_optional_item
+        S_ecu_states = 191,                      // ecu_states
+        S_state_list = 192,                      // state_list
+        S_state_block = 193,                     // state_block
+        S_ecu_switch_to_default = 194,           // ecu_switch_to_default
+        S_memory_access_list = 195,              // memory_access_list
+        S_memory_access = 196,                   // memory_access
+        S_daq = 197,                             // daq
+        S_daq_optionals = 198,                   // daq_optionals
+        S_daq_optional = 199,                    // daq_optional
+        S_stim_struct = 200,                     // stim_struct
+        S_bit_stim = 201,                        // bit_stim
+        S_min_st_stim = 202,                     // min_st_stim
+        S_timestamp_supported = 203,             // timestamp_supported
+        S_timestamp_fixed = 204,                 // timestamp_fixed
+        S_core_load_max = 205,                   // core_load_max
+        S_daq_memory_consumption = 206,          // daq_memory_consumption
+        S_buffer_reserve = 207,                  // buffer_reserve
+        S_daq_list = 208,                        // daq_list
+        S_daq_list_optionals = 209,              // daq_list_optionals
+        S_daq_list_optional = 210,               // daq_list_optional
+        S_odt_list = 211,                        // odt_list
+        S_odt = 212,                             // odt
+        S_odt_entry_list = 213,                  // odt_entry_list
+        S_odt_entry = 214,                       // odt_entry
+        S_d_event = 215,                         // d_event
+        S_d_event_optionals = 216,               // d_event_optionals
+        S_d_event_optional = 217,                // d_event_optional
+        S_daq_packed_mode = 218,                 // daq_packed_mode
+        S_alt_sample_count_list = 219,           // alt_sample_count_list
+        S_alt_sample_count = 220,                // alt_sample_count
+        S_cpu_load_consumption_daq = 221,        // cpu_load_consumption_daq
+        S_cpu_load_consumption_daq_options = 222, // cpu_load_consumption_daq_options
+        S_cpu_load_consumption_daq_option = 223, // cpu_load_consumption_daq_option
+        S_cpu_load_consumption_stim = 224,       // cpu_load_consumption_stim
+        S_cpu_load_consumption_stim_options = 225, // cpu_load_consumption_stim_options
+        S_cpu_load_consumption_stim_option = 226, // cpu_load_consumption_stim_option
+        S_odt_entry_size_factor_table = 227,     // odt_entry_size_factor_table
+        S_cpu_load_consumption_queue = 228,      // cpu_load_consumption_queue
+        S_cpu_load_consumption_queue_option = 229, // cpu_load_consumption_queue_option
+        S_cpu_load_consumption_queue_stim = 230, // cpu_load_consumption_queue_stim
+        S_cpu_load_consumption_queue_stim_option = 231, // cpu_load_consumption_queue_stim_option
+        S_core_load_ep = 232,                    // core_load_ep
+        S_daq_event = 233,                       // daq_event
+        S_daq_event_union = 234,                 // daq_event_union
+        S_fixed_event_list = 235,                // fixed_event_list
+        S_variable = 236,                        // variable
+        S_variable_options = 237,                // variable_options
+        S_variable_option = 238,                 // variable_option
+        S_pag = 239,                             // pag
+        S_freeze_supported = 240,                // freeze_supported
+        S_pgm = 241,                             // pgm
+        S_pgm_options = 242,                     // pgm_options
+        S_pgm_option = 243,                      // pgm_option
+        S_communication_mode_supported = 244,    // communication_mode_supported
+        S_communication_mode_union = 245,        // communication_mode_union
+        S_block_struct = 246,                    // block_struct
+        S_slave_item = 247,                      // slave_item
+        S_master_item = 248,                     // master_item
+        S_sector = 249,                          // sector
+        S_segment = 250,                         // segment
+        S_segment_options = 251,                 // segment_options
+        S_segment_option = 252,                  // segment_option
+        S_checksum = 253,                        // checksum
+        S_checksum_options = 254,                // checksum_options
+        S_checksum_option = 255,                 // checksum_option
+        S_page = 256,                            // page
+        S_address_mapping = 257,                 // address_mapping
+        S_init_segment = 258,                    // init_segment
+        S_time_correlation = 259,                // time_correlation
+        S_time_correlation_options = 260,        // time_correlation_options
+        S_time_correlation_option = 261,         // time_correlation_option
+        S_clock = 262,                           // clock
+        S_timestamp_characterization = 263,      // timestamp_characterization
+        S_event_list = 264,                      // event_list
+        S_event = 265,                           // event
+        S_xcp_on_can = 266,                      // xcp_on_can
+        S_can_parameter_options = 267,           // can_parameter_options
+        S_can_parameter_option = 268,            // can_parameter_option
+        S_daq_list_can_id = 269,                 // daq_list_can_id
+        S_daq_list_can_id_options = 270,         // daq_list_can_id_options
+        S_daq_list_can_id_option = 271,          // daq_list_can_id_option
+        S_event_can_id_list = 272,               // event_can_id_list
+        S_fixed_list = 273,                      // fixed_list
+        S_fixed = 274,                           // fixed
+        S_can_fd = 275,                          // can_fd
+        S_can_fd_options = 276,                  // can_fd_options
+        S_can_fd_option = 277,                   // can_fd_option
+        S_xcp_on_sxi = 278,                      // xcp_on_sxi
+        S_sxi_parameter_options = 279,           // sxi_parameter_options
+        S_sxi_parameter_option = 280,            // sxi_parameter_option
+        S_sxi_option = 281,                      // sxi_option
+        S_framing = 282,                         // framing
+        S_xcp_on_tcp_ip = 283,                   // xcp_on_tcp_ip
+        S_tcp_ip_options = 284,                  // tcp_ip_options
+        S_tcp_ip_option = 285,                   // tcp_ip_option
+        S_xcp_on_udp_ip = 286,                   // xcp_on_udp_ip
+        S_udp_ip_options = 287,                  // udp_ip_options
+        S_udp_ip_option = 288,                   // udp_ip_option
+        S_xcp_on_usb = 289,                      // xcp_on_usb
+        S_usb_options = 290,                     // usb_options
+        S_usb_option = 291,                      // usb_option
+        S_daq_list_usb_endpoint = 292,           // daq_list_usb_endpoint
+        S_fixed_in = 293,                        // fixed_in
+        S_fixed_out = 294,                       // fixed_out
+        S_ep_parameters = 295,                   // ep_parameters
+        S_recommended_host_bufsize = 296,        // recommended_host_bufsize
+        S_xcp_on_flx = 297,                      // xcp_on_flx
+        S_flx_options = 298,                     // flx_options
+        S_flx_option = 299,                      // flx_option
+        S_buffer = 300,                          // buffer
+        S_buffer_options = 301,                  // buffer_options
+        S_buffer_option = 302,                   // buffer_option
+        S_max_flx_len_buf_union = 303,           // max_flx_len_buf_union
+        S_lpu_id = 304,                          // lpu_id
+        S_lpu_id_options = 305,                  // lpu_id_options
+        S_lpu_id_option = 306,                   // lpu_id_option
+        S_flx_slot_id_union = 307,               // flx_slot_id_union
+        S_offset_union = 308,                    // offset_union
+        S_cycle_repetition = 309,                // cycle_repetition
+        S_channel = 310,                         // channel
+        S_channel_union = 311,                   // channel_union
+        S_initial_enum = 312,                    // initial_enum
+        S_lpu_id_union = 313,                    // lpu_id_union
+        S_initial_value = 314,                   // initial_value
+        S_xcp_packet = 315,                      // xcp_packet
+        S_xcp_packet_options = 316,              // xcp_packet_options
+        S_xcp_packet_option = 317,               // xcp_packet_option
+        S_packet_assignment_type = 318,          // packet_assignment_type
+        S_xcp_on_simulink = 319,                 // xcp_on_simulink
+        S_simulink_options = 320,                // simulink_options
+        S_simulink_option = 321,                 // simulink_option
+        S_consistency = 322,                     // consistency
+        S_daq_list_type = 323,                   // daq_list_type
+        S_transport_layer_instance = 324,        // transport_layer_instance
+        S_ident_or_string = 325,                 // ident_or_string
+        S_any_float = 326,                       // any_float
+        S_any_int = 327                          // any_int
       };
     };
 
@@ -1258,6 +1263,7 @@ namespace a2l { namespace xcp {
 
       case symbol_kind::S_IDENT: // IDENT
       case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_packet_assignment_type: // packet_assignment_type
       case symbol_kind::S_consistency: // consistency
       case symbol_kind::S_daq_list_type: // daq_list_type
       case symbol_kind::S_transport_layer_instance: // transport_layer_instance
@@ -1945,6 +1951,7 @@ switch (yykind)
 
       case symbol_kind::S_IDENT: // IDENT
       case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_packet_assignment_type: // packet_assignment_type
       case symbol_kind::S_consistency: // consistency
       case symbol_kind::S_daq_list_type: // daq_list_type
       case symbol_kind::S_transport_layer_instance: // transport_layer_instance
@@ -2683,16 +2690,16 @@ switch (yykind)
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER ()
+      make_COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER ()
       {
-        return symbol_type (token::COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER);
+        return symbol_type (token::COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER);
       }
 #else
       static
       symbol_type
-      make_COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER ()
+      make_COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER ()
       {
-        return symbol_type (token::COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER);
+        return symbol_type (token::COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -2963,6 +2970,21 @@ switch (yykind)
       make_DAQ_STIM ()
       {
         return symbol_type (token::DAQ_STIM);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_DAQ_TIMESTAMPS_RELATE_TO ()
+      {
+        return symbol_type (token::DAQ_TIMESTAMPS_RELATE_TO);
+      }
+#else
+      static
+      symbol_type
+      make_DAQ_TIMESTAMPS_RELATE_TO ()
+      {
+        return symbol_type (token::DAQ_TIMESTAMPS_RELATE_TO);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -3493,16 +3515,16 @@ switch (yykind)
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_LPU_ID ()
+      make_LPDU_ID ()
       {
-        return symbol_type (token::LPU_ID);
+        return symbol_type (token::LPDU_ID);
       }
 #else
       static
       symbol_type
-      make_LPU_ID ()
+      make_LPDU_ID ()
       {
-        return symbol_type (token::LPU_ID);
+        return symbol_type (token::LPDU_ID);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -4483,61 +4505,61 @@ switch (yykind)
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_BYTE ()
+      make_SYNCH_MASTER_SLAVE_MODE_BYTE ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_BYTE);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_BYTE);
       }
 #else
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_BYTE ()
+      make_SYNCH_MASTER_SLAVE_MODE_BYTE ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_BYTE);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_BYTE);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_WORD ()
+      make_SYNCH_MASTER_SLAVE_MODE_WORD ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_WORD);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_WORD);
       }
 #else
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_WORD ()
+      make_SYNCH_MASTER_SLAVE_MODE_WORD ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_WORD);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_WORD);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_DWORD ()
+      make_SYNCH_MASTER_SLAVE_MODE_DWORD ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_DWORD);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_DWORD);
       }
 #else
       static
       symbol_type
-      make_SYNCH_FULL_MASTER_MODE_DWORD ()
+      make_SYNCH_MASTER_SLAVE_MODE_DWORD ()
       {
-        return symbol_type (token::SYNCH_FULL_MASTER_MODE_DWORD);
+        return symbol_type (token::SYNCH_MASTER_SLAVE_MODE_DWORD);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
       static
       symbol_type
-      make_TIME_CHARACTERIZATION ()
+      make_TIMESTAMP_CHARACTERIZATION ()
       {
-        return symbol_type (token::TIME_CHARACTERIZATION);
+        return symbol_type (token::TIMESTAMP_CHARACTERIZATION);
       }
 #else
       static
       symbol_type
-      make_TIME_CHARACTERIZATION ()
+      make_TIMESTAMP_CHARACTERIZATION ()
       {
-        return symbol_type (token::TIME_CHARACTERIZATION);
+        return symbol_type (token::TIMESTAMP_CHARACTERIZATION);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -5174,8 +5196,8 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 787,     ///< Last index in yytable_.
-      yynnts_ = 145,  ///< Number of nonterminal symbols.
+      yylast_ = 816,     ///< Last index in yytable_.
+      yynnts_ = 147,  ///< Number of nonterminal symbols.
       yyfinal_ = 4 ///< Termination state number.
     };
 
@@ -5188,7 +5210,7 @@ switch (yykind)
 
 #line 6 "D:/projects/a2llib/src/xcp/xcpdataparser.y"
 } } // a2l::xcp
-#line 5192 "D:/projects/a2llib/src/xcp/xcpdataparser.hpp"
+#line 5214 "D:/projects/a2llib/src/xcp/xcpdataparser.hpp"
 
 
 

@@ -6,6 +6,7 @@
 #include "testxcp.h"
 
 #include <array>
+#include <cstdint>
 #include <filesystem>
 #include <map>
 #include <sstream>
@@ -13,6 +14,7 @@
 #include <string_view>
 
 #include "a2l/a2lfile.h"
+#include "a2l/xcp/clock.h"
 #include "a2l/xcp/xcpdatablock.h"
 
 using namespace a2l;
@@ -32,6 +34,42 @@ std::string GetA2lFile(const std::string &name) {
 }  // namespace
 
 namespace a2l::test {
+TEST(ClockTest, FormatsZeroInitializedUuid) {
+  const Clock clock;
+
+  EXPECT_EQ(clock.GetUuid(), "00-00-00-00-00-00-00-00");
+}
+
+TEST(ClockTest, FormatsUuidBytesInOrder) {
+  Clock clock;
+  constexpr std::array<uint8_t, 8> kUuid = {
+      0x00, 0x01, 0x0F, 0x10, 0x7F, 0x80, 0xFE, 0xFF};
+  for (size_t offset = 0; offset < kUuid.size(); ++offset) {
+    clock.SetUuid(kUuid[offset], offset);
+  }
+
+  EXPECT_EQ(clock.GetUuid(), "00-01-0F-10-7F-80-FE-FF");
+}
+
+TEST(ClockTest, ResetClearsUuid) {
+  Clock clock;
+  clock.SetUuid(0xAB, 0);
+
+  clock.Reset();
+
+  EXPECT_EQ(clock.GetUuid(), "00-00-00-00-00-00-00-00");
+}
+
+TEST(ClockTest, SetUuidIgnoresOutOfRangeOffsets) {
+  Clock clock;
+
+  clock.SetUuid(1, 8);
+  clock.SetUuid(1, 100);
+
+  EXPECT_EQ(clock.GetType(), ClockType::XCP_SLAVE_CLOCK);
+  EXPECT_EQ(clock.GetUuid(), "00-00-00-00-00-00-00-00");
+}
+
 void TestXcp::SetUpTestSuite() {
   kA2lList.clear();
   try {

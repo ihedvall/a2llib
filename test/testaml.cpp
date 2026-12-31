@@ -41,11 +41,13 @@ void TestAml::SetUpTestSuite() {
       if (!entry.is_regular_file()) {
         continue;
       }
-      const auto &p = entry.path();
-
-      if (p.has_extension() &&
-        (p.extension().string() == ".aml" || p.extension().string() == ".AML") ) {
-        kAmlList.emplace(p.stem().string(), p.string());
+      const auto &file = entry.path();
+      if (file.string().find("XCP_v1_5_") != std::string::npos) {
+        continue; // The AML string have an included file.
+      }
+      if (file.has_extension() &&
+        (file.extension().string() == ".aml" || file.extension().string() == ".AML") ) {
+        kAmlList.emplace(file.stem().string(), file.string());
       }
     }
 
@@ -65,6 +67,9 @@ void TestAml::SetUpTestSuite() {
     for (const auto & [name, a2l_file] : a2l_list ) {
       if (name == "VRC4003B") {
         continue;
+      }
+      if (name.find("XCP_v1_5_") != std::string::npos) {
+        continue; // The AML string include and included file.
       }
       const std::string existing_aml = GetAmlFile(name);
       if (!existing_aml.empty() ) {
@@ -145,9 +150,14 @@ TEST_F(TestAml, TestParse) {
   for (const auto& [name, test_file] : kAmlList ) {
     AmlSection aml_section;
     aml_section.ParseFile(test_file);
-    EXPECT_TRUE(aml_section.IsOk());
-    std::cout << "AML: " << name <<
-      (aml_section.IsOk() ? " : OK" : " :FAIL") << std::endl;
+    const bool parse_ok = aml_section.IsOk();
+    EXPECT_TRUE(parse_ok);
+    if (parse_ok) {
+      std::cout << "AML: " << test_file << ": OK" << std::endl;
+    } else {
+      std::cout << "AML: " << test_file << " :FAIL" << std::endl;
+      std::cout << "Errors: " << aml_section.LastError() << std::endl;
+    }
   }
 }
 

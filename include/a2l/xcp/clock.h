@@ -43,7 +43,8 @@ enum class Epoch : uint8_t {
 class Clock {
 public:
   void SetUuid(int64_t uuid, size_t offset);
- [[nodiscard]] std::string GetUuid() const;
+  // Returns the eight UUID bytes as uppercase, hyphen-separated EUI-64 hex.
+  [[nodiscard]] std::string GetUuid() const;
 
   void SetType(const std::string& type);
   [[nodiscard]] ClockType GetType() const { return type_; }

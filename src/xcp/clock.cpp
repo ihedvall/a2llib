@@ -8,13 +8,25 @@
 namespace a2l::xcp {
 
 void Clock::SetUuid(int64_t uuid, size_t offset) {
-  if (offset <= uuid_.size()) {
+  if (offset < uuid_.size()) {
     uuid_[offset] = static_cast<char>(uuid);
   }
 }
 
 std::string Clock::GetUuid() const {
-  return std::string(uuid_.cbegin(), uuid_.cend());
+  constexpr char kHexDigits[] = "0123456789ABCDEF";
+  std::string uuid;
+  uuid.reserve(uuid_.size() * 3 - 1);
+  for (size_t index = 0; index < uuid_.size(); ++index) {
+    if (index != 0) {
+      uuid.push_back('-');
+    }
+    const auto byte = static_cast<uint8_t>(
+        static_cast<unsigned char>(uuid_[index]));
+    uuid.push_back(kHexDigits[byte >> 4]);
+    uuid.push_back(kHexDigits[byte & 0x0F]);
+  }
+  return uuid;
 }
 
 void Clock::SetType(const std::string& type) {

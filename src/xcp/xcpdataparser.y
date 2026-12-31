@@ -43,10 +43,10 @@ class XcpDataScanner;
 %token CAN_FD CAN_FD_DATA_TRANSFER_BAUDRATE CAN_ID_BROADCAST CAN_ID_MASTER CAN_ID_MASTER_INCREMENTAL
 %token CAN_ID_SLAVE CAN_ID_GET_DAQ_CLOCK_MULTICAST CHANNEL CHECKSUM CLOCK CMD COMMUNICATION_MODE_SUPPORTED
 %token CONSISTENCY_EVENT_LIST CONSISTENCY CORE_LOAD_MAX CORE_LOAD_MAX_TOTAL  CORE_LOAD_EP
-%token COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER CPU_LOAD_MAX CPU_LOAD_MAX_TOTAL CPU_LOAD_CONSUMPTION_DAQ
+%token COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER CPU_LOAD_MAX CPU_LOAD_MAX_TOTAL CPU_LOAD_CONSUMPTION_DAQ
 %token CPU_LOAD_CONSUMPTION_STIM CPU_LOAD_CONSUMPTION_QUEUE CPU_LOAD_CONSUMPTION_QUEUE_STIM CYCLE_REPETITION
 %token DAQ DAQ_ALTERNATING_SUPPORTED DAQ_EVENT DAQ_LIST DAQ_LIST_CAN_ID DAQ_LIST_USB_ENDPOINT DAQ_LIST_TYPE
-%token DAQ_MEMORY_CONSUMPTION DAQ_PACKED_MODE DAQ_PACKED_MODE_SUPPORTED DAQ_STIM DEFAULT_EVENT_LIST
+%token DAQ_MEMORY_CONSUMPTION DAQ_PACKED_MODE DAQ_PACKED_MODE_SUPPORTED DAQ_STIM DAQ_TIMESTAMPS_RELATE_TO DEFAULT_EVENT_LIST
 %token DEFAULT_PAGE_NUMBER DTO_CTR_DAQ_MODE DTO_CTR_DAQ_MODE_FIXED DTO_CTR_FIELD_SUPPORTED DTO_CTR_STIM_MODE
 %token DTO_CTR_STIM_MODE_FIXED
 %token ECU_STATES ECU_SWITCHED_TO_DEFAULT_PAGE EV_SERV EVENT EVENT_CAN_ID_LIST EVENT_COUNTER_PRESENT
@@ -55,7 +55,7 @@ class XcpDataScanner;
 %token HOST_NAME
 %token IF_DATA IN_EP_ONLY_DAQ IN_EP_ONLY_EVSERV IN_EP_RESERR_DAQ_EVSERV INIT_SEGMENT INITIAL_VALUE
 %token INITIAL_CMD_BUFFER INITIAL_RES_ERR_BUFFER INTERFACE_STRING_DESCRIPTOR INTERLEAVED IPV6
-%token LPU_ID
+%token LPDU_ID
 %token MASTER MAX_BLOCK_SIZE MAX_DAQ_TOTAL MAX_DLC_REQUIRED MAX_BUS_LOAD MAX_DLC MAX_DTO_STIM MAX_BIT_RATE
 %token MAX_FLX_LEN_BUF MAX_ODT MAX_ODT_DAQ_TOTAL MAX_ODT_ENTRIES MAX_ODT_ENTRIES_DAQ_TOTAL
 %token MAX_ODT_ENTRIES_STIM_TOTAL MAX_ODT_ENTRIES_TOTAL MAX_ODT_STIM_TOTAL MAX_ODT_TOTAL MEASUREMENT_SPLIT_ALLOWED
@@ -69,8 +69,8 @@ class XcpDataScanner;
 %token SAMPLE_POINT SAMPLE_RATE SECTOR SEGMENT SECONDARY_SAMPLE_POINT SEED_AND_KEY_EXTERNAL_FUNCTION
 %token SJW SLAVE STATE STIM STIM_DTO_CTR_COPY_PRESENT STORE_DAQ_SUPPORTED SYNC_EDGE
 %token SYNCH_FULL_DUPLEX_MODE_BYTE SYNCH_FULL_DUPLEX_MODE_WORD SYNCH_FULL_DUPLEX_MODE_DWORD
-%token SYNCH_FULL_MASTER_MODE_BYTE SYNCH_FULL_MASTER_MODE_WORD SYNCH_FULL_MASTER_MODE_DWORD
-%token TIME_CHARACTERIZATION TIME_CORRELATION TIMESTAMP_FIXED TIMESTAMP_SUPPORTED TRANSPORT_LAYER_INSTANCE
+%token SYNCH_MASTER_SLAVE_MODE_BYTE SYNCH_MASTER_SLAVE_MODE_WORD SYNCH_MASTER_SLAVE_MODE_DWORD
+%token TIMESTAMP_CHARACTERIZATION TIME_CORRELATION TIMESTAMP_FIXED TIMESTAMP_SUPPORTED TRANSPORT_LAYER_INSTANCE
 %token TRANSCEIVER_DELAY_COMPENSATION
 %token VARIABLE
 %token XCP XCPplus XCP_ON_CAN XCP_ON_SxI XCP_ON_TCP_IP XCP_ON_UDP_IP XCP_ON_USB XCP_ON_FLX XCP_ON_SIMULINK XCP_PACKET
@@ -122,6 +122,7 @@ class XcpDataScanner;
 %nterm <OdtEntry> odt_entry
 %nterm <std::vector<OdtEntry>> odt_entry_list
 %nterm <OdtEntrySizeFactor> odt_entry_size_factor_table
+%nterm <std::string> packet_assignment_type
 %nterm <Pag> pag
 %nterm <Pgm> pgm
 %nterm <ProtocolLayer> protocol_layer
@@ -201,6 +202,7 @@ protocol_layer: BLOCK_BEGIN PROTOCOL_LAYER
 	  protocol.SetMaxCto($11);
 	  protocol.SetMaxDto($12);
 	  protocol.SetByteOrder($13);
+	  protocol.SetAddressGranularity($14);
 	  $$ = protocol;
 	  protocol.Reset();
 	};
@@ -511,7 +513,7 @@ d_event: BLOCK_BEGIN EVENT
        };
 d_event_optionals: %empty
                  | d_event_optionals d_event_optional;
-d_event_optional: COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER UINT {
+d_event_optional: COMPLEMENTARY_BYPASS_EVENT_CHANNEL_NUMBER UINT {
 		Event& event = scanner.GetEvent();
                 event.SetComplementaryBypassNumber($2);
         } | CONSISTENCY consistency {
@@ -562,6 +564,12 @@ d_event_optional: COMPLEMENTARY_BY_PASS_EVENT_CHANNEL_NUMBER UINT {
 		buffer.odt_stim_buffer_element_reserve = static_cast<uint8_t>($3);
 		Event& event = scanner.GetEvent();
                 event.SetBufferReserveEvent(std::move(buffer));
+	} | BLOCK_BEGIN BUFFER_RESERVE_EVENT UINT UINT BLOCK_END BUFFER_RESERVE_EVENT {
+		BufferReserveEvent buffer;
+		buffer.odt_daq_buffer_element_reserve = static_cast<uint8_t>($3);
+		buffer.odt_stim_buffer_element_reserve = static_cast<uint8_t>($4);
+		Event& event = scanner.GetEvent();
+                event.SetBufferReserveEvent(std::move(buffer));
 	} | CPU_LOAD_MAX any_float {
 		Event& event = scanner.GetEvent();
 		event.SetCpuLoadMax($2);
@@ -608,7 +616,7 @@ cpu_load_consumption_daq: BLOCK_BEGIN CPU_LOAD_CONSUMPTION_DAQ
                	cpu_load.Reset();
            };
 
-cpu_load_consumption_daq_options: cpu_load_consumption_daq_option
+cpu_load_consumption_daq_options: %empty
                               | cpu_load_consumption_daq_options cpu_load_consumption_daq_option;
 
 cpu_load_consumption_daq_option: odt_entry_size_factor_table {
@@ -630,7 +638,7 @@ cpu_load_consumption_stim: BLOCK_BEGIN CPU_LOAD_CONSUMPTION_STIM
                	cpu_load.Reset();
            };
 
-cpu_load_consumption_stim_options: cpu_load_consumption_stim_option
+cpu_load_consumption_stim_options: %empty
                               | cpu_load_consumption_stim_options cpu_load_consumption_stim_option;
 
 cpu_load_consumption_stim_option: odt_entry_size_factor_table {
@@ -666,7 +674,7 @@ cpu_load_consumption_queue_option: %empty
 
 cpu_load_consumption_queue_stim: BLOCK_BEGIN CPU_LOAD_CONSUMPTION_QUEUE_STIM
                             any_float any_float cpu_load_consumption_queue_stim_option
-                          BLOCK_END CPU_LOAD_CONSUMPTION_QUEUE {
+                          BLOCK_END CPU_LOAD_CONSUMPTION_QUEUE_STIM {
                	CpuLoadConsumption& cpu_load = scanner.GetCpuLoadConsumption();
                	cpu_load.odt_factor = static_cast<float>($3);
                	cpu_load.odt_element_load = static_cast<float>($4);
@@ -885,16 +893,20 @@ init_segment: %empty
       };
 
 time_correlation: BLOCK_BEGIN TIME_CORRELATION
-                    IDENT clock_list
+                    time_correlation_options
                   BLOCK_END TIME_CORRELATION {
  		TimeCorrelation& correlation = scanner.GetTimeCorrelation();
- 		correlation.SetTimestampsRelateTo($3);
 		$$ = correlation;
  		correlation.Reset();
         };
 
-clock_list: %empty
-            | clock_list clock;
+time_correlation_options: %empty
+            | time_correlation_options time_correlation_option;
+
+time_correlation_option: DAQ_TIMESTAMPS_RELATE_TO IDENT {
+ 		TimeCorrelation& correlation = scanner.GetTimeCorrelation();
+ 		correlation.SetTimestampsRelateTo($2);
+            } | clock;
 
 clock: BLOCK_BEGIN CLOCK
          any_int any_int any_int any_int any_int any_int any_int any_int
@@ -921,9 +933,9 @@ clock: BLOCK_BEGIN CLOCK
        };
 
 timestamp_characterization: %empty
-               | BLOCK_BEGIN TIME_CHARACTERIZATION
+               | BLOCK_BEGIN TIMESTAMP_CHARACTERIZATION
                    UINT IDENT IDENT
-                 BLOCK_END TIME_CHARACTERIZATION {
+                 BLOCK_END TIMESTAMP_CHARACTERIZATION {
                 TimestampCharacteristic characteristic;
                 characteristic.SetTicks($3);
                 characteristic.SetResolution($4);
@@ -1124,13 +1136,13 @@ sxi_parameter_option: ASYNCH_FULL_DUPLEX_MODE IDENT IDENT framing {
             } | SYNCH_FULL_DUPLEX_MODE_DWORD {
                XcpOnSxi& sxi = scanner.GetXcpOnSxi();
                sxi.SetSynchFullDuplexModeDword();
-            } | SYNCH_FULL_MASTER_MODE_BYTE {
+            } | SYNCH_MASTER_SLAVE_MODE_BYTE {
               XcpOnSxi& sxi = scanner.GetXcpOnSxi();
               sxi.SetSynchMasterSlaveModeByte();
-            } | SYNCH_FULL_MASTER_MODE_WORD {
+            } | SYNCH_MASTER_SLAVE_MODE_WORD {
               XcpOnSxi& sxi = scanner.GetXcpOnSxi();
               sxi.SetSynchMasterSlaveModeWord();
-            } | SYNCH_FULL_MASTER_MODE_DWORD {
+            } | SYNCH_MASTER_SLAVE_MODE_DWORD {
               XcpOnSxi& sxi = scanner.GetXcpOnSxi();
               sxi.SetSynchMasterSlaveModeDword();
             };
@@ -1404,9 +1416,9 @@ max_flx_len_buf_union: FIXED UINT {
 	  FlxVariableFixed& var_fixed = buffer.GetVariableFixed();
 	  var_fixed.variable = $2;
 	};
-lpu_id: BLOCK_BEGIN LPU_ID
+lpu_id: BLOCK_BEGIN LPDU_ID
           lpu_id_options
-        BLOCK_END LPU_ID;
+        BLOCK_END LPDU_ID;
 
 lpu_id_options: %empty
                 | lpu_id_options lpu_id_option;
@@ -1421,7 +1433,7 @@ flx_slot_id_union: FLX_SLOT_ID lpu_id_union {
 	  buffer.SetFlxSlotId(var_fixed);
 	  var_fixed.Reset();
 	};
-offset_union: OFFSET lpu_id_option {
+offset_union: OFFSET lpu_id_union {
 	  XcpOnFlx& flx = scanner.GetXcpOnFlx();
 	  FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
 	  FlxVariableFixed& var_fixed = buffer.GetVariableFixed();
@@ -1492,31 +1504,35 @@ xcp_packet: BLOCK_BEGIN XCP_PACKET
 xcp_packet_options: %empty
              | xcp_packet_options xcp_packet_option;
 
-xcp_packet_option: CMD IDENT {
+xcp_packet_option: CMD packet_assignment_type {
 	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
 	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
 	  	buffer.SetCmd($2);
- 	} | RES_ERR IDENT {
+ 	} | RES_ERR packet_assignment_type {
 	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
 	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
 	  	buffer.SetResErr($2);
- 	} | EV_SERV IDENT {
+ 	} | EV_SERV packet_assignment_type {
 	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
 	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
 	  	buffer.SetEvServ($2);
- 	} | DAQ IDENT {
+ 	} | DAQ packet_assignment_type {
 	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
 	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
 	  	buffer.SetDaq($2);
- 	} | STIM IDENT {
+ 	} | STIM packet_assignment_type {
  	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
  	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
  	  	buffer.SetStim($2);
- 	} | MULTICAST IDENT {
+ 	} | MULTICAST packet_assignment_type {
  	  	XcpOnFlx& flx = scanner.GetXcpOnFlx();
   	  	FlxBuffer& buffer = flx.GetCurrentFlxBuffer();
   	  	buffer.SetMulticast($2);
  	};
+
+packet_assignment_type: IDENT { $$ = $1; }
+             | FIXED { $$ = "FIXED"; }
+             | VARIABLE { $$ = "VARIABLE"; };
 
 xcp_on_simulink: BLOCK_BEGIN XCP_ON_SIMULINK
                    simulink_options transport_layer_instance

@@ -22,6 +22,7 @@ enum class TimestampResolution : uint8_t {
   UNIT_1S = 9,
   UNIT_1PS = 10,
   UNIT_10PS = 11,
+  UNIT_100PS = 12,
 };
 
 TimestampResolution StringToTimestampResolution(
